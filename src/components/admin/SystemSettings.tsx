@@ -118,7 +118,7 @@ export function SystemSettings() {
                     <div className="flex gap-2">
                       <input
                         type="password"
-                        defaultValue="sk_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+                        defaultValue=""
                         className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                       />
                       <button className="px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2">
