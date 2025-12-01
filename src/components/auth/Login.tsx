@@ -1,0 +1,130 @@
+import React, { useState } from 'react';
+import { Phone, Mail, Lock, ArrowRight } from 'lucide-react';
+import { ImageWithFallback } from '../figma/ImageWithFallback';
+
+interface LoginProps {
+  onNavigateToSignup: () => void;
+  onLogin: (asAdmin: boolean) => void;
+}
+
+export function Login({ onNavigateToSignup, onLogin }: LoginProps) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    onLogin(false);
+  };
+
+  const handleAdminLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    onLogin(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-5xl flex gap-8 items-center">
+        {/* Left side - Illustration */}
+        <div className="hidden lg:flex flex-1 flex-col items-center justify-center">
+          <ImageWithFallback 
+            src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=600&fit=crop"
+            alt="AI Calling Platform"
+            className="w-full max-w-md rounded-2xl"
+          />
+          <div className="mt-6 text-center">
+            <h2 className="text-gray-900 mb-2">AI-Powered Lead Qualification</h2>
+            <p className="text-gray-600">Automate your outreach with intelligent voice calls</p>
+          </div>
+        </div>
+
+        {/* Right side - Login form */}
+        <div className="flex-1 max-w-md">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                <Phone className="w-6 h-6 text-white" />
+              </div>
+              <span className="font-semibold text-gray-900">AI Calling Platform</span>
+            </div>
+
+            <div className="mb-8">
+              <h1 className="text-gray-900 mb-2">Welcome back</h1>
+              <p className="text-gray-600">Sign in to your account to continue</p>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="block text-gray-700 mb-2">Email address</label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-gray-700 mb-2">Password</label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" className="w-4 h-4 text-blue-600 border-gray-300 rounded" />
+                  <span className="text-gray-700">Remember me</span>
+                </label>
+                <button type="button" className="text-blue-600 hover:text-blue-700">
+                  Forgot password?
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2"
+              >
+                Sign in
+                <ArrowRight className="w-5 h-5" />
+              </button>
+
+              {/* Demo admin login */}
+              <button
+                type="button"
+                onClick={handleAdminLogin}
+                className="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors flex items-center justify-center gap-2"
+              >
+                Sign in as Admin (Demo)
+              </button>
+            </form>
+
+            <div className="mt-6 text-center">
+              <span className="text-gray-600">Don't have an account? </span>
+              <button
+                onClick={onNavigateToSignup}
+                className="text-blue-600 hover:text-blue-700"
+              >
+                Create account
+              </button>
+            </div>
+          </div>
+
+          <p className="text-center text-gray-500 mt-6">
+            Trusted by 500+ businesses worldwide
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
